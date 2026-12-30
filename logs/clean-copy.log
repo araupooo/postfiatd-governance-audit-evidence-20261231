@@ -1,0 +1,34 @@
+case tally-recompute PASS 204 yes / 52 no recomputed from voter list
+case duplicate-voter-rejected PASS second vote by same voter invalidates tally
+case ineligible-voter-rejected PASS voter outside eligible set invalidates tally
+case invalid-choice-rejected PASS unknown choice invalidates tally
+case pre-threshold-value PASS 204/256 reduces to 51/64
+case pre-boundary-pass PASS 204/256 meets pre-amendment threshold
+case pre-boundary-fail PASS 203/256 misses pre-amendment threshold
+case post-boundary-pass PASS 67/100 meets post-amendment threshold
+case post-boundary-fail PASS 66/100 misses post-amendment threshold
+case one-vote-sensitivity PASS single vote flips boundary outcome
+case zero-total-never-passes PASS empty electorate cannot pass
+case majority-window-seconds PASS two weeks = 1209600 seconds
+case abstain-counted-in-total PASS 67 yes of 101 total (incl. abstain) misses 67%
+case schema-valid PASS all sample records satisfy schema
+case schema-missing-field PASS missing rationale rejected
+case schema-unknown-field PASS unknown field rejected
+case schema-bad-outcome PASS outcome outside enum rejected
+case chain-verifies PASS untampered hash chain verifies
+case chain-head-full-hash PASS head hash is full 64 hex chars
+case tamper-pos-0 PASS edit at position 0 detected
+case tamper-pos-1 PASS edit at position 1 detected
+case tamper-pos-2 PASS edit at position 2 detected
+case reorder-detected PASS reordered entries detected
+case truncation-head-mismatch PASS truncated log head differs from full head
+case canonical-key-order PASS canonical JSON independent of key order
+case rollback-review-trigger PASS no-share 40% triggers model rollback review
+case rollback-review-clear PASS no-share 10% does not trigger review
+case dissent-preserved PASS dissenting vote retained in record
+case retention-boundary-in PASS record retained at exact retention boundary
+case retention-boundary-out PASS record expired one second past boundary
+case monotonic-time-enforced PASS out-of-order timestamps rejected
+cases=31 passed=31 failed=0
+results_sha256=c1acfaa1b1983341161658cc71487ee1718cfecd46f63bad5f96018ab0e6b1e7
+HARNESS OK
